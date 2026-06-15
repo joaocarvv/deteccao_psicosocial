@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ponto Eletrônico — Sistema de Monitoramento Psicossocial</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⬡</span>
+        <div class="brand-text">
+          <strong>NR-01 Monitor</strong>
+          <small>Registro de jornada &amp; bem-estar</small>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        Sistema operando normalmente
+      </div>
+    </header>
+
+    <main class="layout">
+
+      <!-- ===================== PAINEL PRINCIPAL ===================== -->
+      <section class="panel panel-main">
+
+        <div class="clock-block">
+          <span class="clock-label">Horário atual</span>
+          <span class="clock-time">08:42:17</span>
+          <span class="clock-date">Segunda-feira, 15 de junho de 2026</span>
+        </div>
+
+        <div class="employee-card">
+          <div class="employee-avatar">JC</div>
+          <div class="employee-info">
+            <strong>João Carvalho</strong>
+            <span>Matrícula FUNC-0247 · Analista · TI</span>
+          </div>
+        </div>
+
+        <div class="punch-actions">
+          <button class="punch-btn punch-btn--primary" type="button">
+            <span class="punch-icon">▶</span>
+            Registrar entrada
+          </button>
+          <button class="punch-btn" type="button">
+            <span class="punch-icon">❙❙</span>
+            Iniciar pausa
+          </button>
+          <button class="punch-btn" type="button">
+            <span class="punch-icon">■</span>
+            Registrar saída
+          </button>
+        </div>
+
+        <div class="today-summary">
+          <div class="summary-item">
+            <span class="summary-label">Entrada</span>
+            <span class="summary-value">08:01</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Pausa</span>
+            <span class="summary-value">12:00 – 13:02</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Saída</span>
+            <span class="summary-value">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Horas extras hoje</span>
+            <span class="summary-value summary-value--accent">0h42</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================== LATERAL ===================== -->
+      <aside class="panel panel-side">
+
+        <div class="side-block">
+          <h2>Últimos registros</h2>
+          <ul class="log-list">
+            <li>
+              <span class="log-type log-type--in">Entrada</span>
+              <span class="log-time">08:01</span>
+              <span class="log-day">Hoje</span>
+            </li>
+            <li>
+              <span class="log-type log-type--out">Saída</span>
+              <span class="log-time">18:12</span>
+              <span class="log-day">Sex, 12/06</span>
+            </li>
+            <li>
+              <span class="log-type log-type--in">Entrada</span>
+              <span class="log-time">07:58</span>
+              <span class="log-day">Sex, 12/06</span>
+            </li>
+            <li>
+              <span class="log-type log-type--out">Saída</span>
+              <span class="log-time">19:47</span>
+              <span class="log-day">Qui, 11/06</span>
+            </li>
+            <li>
+              <span class="log-type log-type--in">Entrada</span>
+              <span class="log-time">07:55</span>
+              <span class="log-day">Qui, 11/06</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="side-block side-block--alert">
+          <h2>Indicador da semana</h2>
+          <p class="alert-text">
+            Suas últimas jornadas ultrapassaram o horário habitual em
+            <strong>3 dos 5 dias</strong>. Esses dados alimentam o modelo
+            de detecção de risco psicossocial.
+          </p>
+          <a class="alert-link" href="#">Ver meu painel de bem-estar →</a>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <footer class="footer">
+      <span>Projeto Integrador — Detecção de Risco Psicossocial (NR-01)</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>

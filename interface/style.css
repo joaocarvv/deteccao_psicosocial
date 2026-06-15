@@ -1,0 +1,429 @@
+/* ============================================================
+   TOKENS — paleta inspirada em painéis de controle industrial,
+   com um acento "saudável" (verde-jade) para remeter a bem-estar
+   ============================================================ */
+:root {
+  --bg: #0f1a1c;
+  --panel: #16262a;
+  --panel-soft: #1c3034;
+  --line: #2a4146;
+  --text: #e8f1f0;
+  --text-muted: #93acac;
+  --accent: #5ad1a8;
+  --accent-soft: rgba(90, 209, 168, 0.14);
+  --warning: #e0a458;
+  --warning-soft: rgba(224, 164, 88, 0.12);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(90, 209, 168, 0.07), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(90, 209, 168, 0.05), transparent 45%);
+  color: var(--text);
+  font-family: var(--font-display);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.brand-text strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-text small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+/* ============================================================
+   PAINEL PRINCIPAL
+   ============================================================ */
+.panel-main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.clock-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+
+.clock-time {
+  font-family: var(--font-mono);
+  font-size: clamp(2.8rem, 8vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.clock-date {
+  margin-top: 12px;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Funcionário */
+.employee-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.employee-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.employee-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.employee-info strong {
+  font-size: 1rem;
+}
+
+.employee-info span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Botões de ponto */
+.punch-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.punch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.punch-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.punch-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.punch-icon {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.punch-btn--primary {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Resumo do dia */
+.today-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.summary-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.summary-value--accent {
+  color: var(--warning);
+}
+
+/* ============================================================
+   PAINEL LATERAL
+   ============================================================ */
+.panel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-block h2 {
+  font-size: 0.95rem;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.log-type {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.log-type--in {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.log-type--out {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.log-time {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.log-day {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+/* Bloco de alerta / indicador */
+.side-block--alert {
+  background: var(--warning-soft);
+  border: 1px solid rgba(224, 164, 88, 0.35);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.side-block--alert h2 {
+  color: var(--warning);
+}
+
+.alert-text {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.alert-link {
+  font-size: 0.82rem;
+  color: var(--warning);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.alert-link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-build {
+  font-family: var(--font-mono);
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .punch-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .today-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punch-btn {
+    transition: none;
+  }
+}
