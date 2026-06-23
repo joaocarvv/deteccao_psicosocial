@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Gestor — Sistema de Monitoramento Psicossocial</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gestor.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⬡</span>
+        <div class="brand-text">
+          <strong>NR-01 Monitor</strong>
+          <small>Painel do Gestor</small>
+        </div>
+      </div>
+      <nav class="topbar-nav">
+        <a href="index.html" class="nav-link">Ponto Eletrônico</a>
+        <a href="gestor.html" class="nav-link nav-link--active">Painel do Gestor</a>
+      </nav>
+    </header>
+
+    <!-- ===================== RESUMO ===================== -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Total de funcionários</span>
+        <span class="stat-value">12</span>
+      </div>
+      <div class="stat-card stat-card--danger">
+        <span class="stat-label">Alto risco</span>
+        <span class="stat-value">7</span>
+      </div>
+      <div class="stat-card stat-card--ok">
+        <span class="stat-label">Baixo risco</span>
+        <span class="stat-value">5</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Média de horas extras</span>
+        <span class="stat-value">8.4h</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Média de satisfação</span>
+        <span class="stat-value">5.2 / 10</span>
+      </div>
+    </section>
+
+    <!-- ===================== FILTROS ===================== -->
+    <section class="filters-bar">
+      <div class="filter-group">
+        <label class="filter-label" for="filtro-depto">Departamento</label>
+        <select class="filter-select" id="filtro-depto">
+          <option>Todos</option>
+          <option>TI</option>
+          <option>Financeiro</option>
+          <option>RH</option>
+          <option>Operações</option>
+          <option>Comercial</option>
+          <option>Jurídico</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="filtro-risco">Risco</label>
+        <select class="filter-select" id="filtro-risco">
+          <option>Todos</option>
+          <option>Alto risco</option>
+          <option>Baixo risco</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="filtro-cargo">Cargo</label>
+        <select class="filter-select" id="filtro-cargo">
+          <option>Todos</option>
+          <option>Analista</option>
+          <option>Assistente</option>
+          <option>Coordenador</option>
+          <option>Gerente</option>
+          <option>Técnico</option>
+          <option>Estagiário</option>
+        </select>
+      </div>
+      <span class="filter-results">Exibindo 12 funcionários</span>
+    </section>
+
+    <!-- ===================== TABELA ===================== -->
+    <section class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Matrícula</th>
+            <th>Funcionário</th>
+            <th>Departamento</th>
+            <th>Cargo</th>
+            <th>Turno</th>
+            <th title="Horas extras semanais">H. Extras</th>
+            <th title="Carga de trabalho (1-10)">Carga</th>
+            <th title="Autonomia (1-10)">Autonomia</th>
+            <th title="Suporte da chefia (1-10)">Suporte</th>
+            <th title="Satisfação geral (1-10)">Satisfação</th>
+            <th title="Dias de falta nos últimos 12 meses">Absenteísmo</th>
+            <th>Risco</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="mono muted">FUNC-0001</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">BA</span>
+                Brenda Alves
+              </div>
+            </td>
+            <td>Operações</td>
+            <td>Analista</td>
+            <td>Integral</td>
+            <td class="mono">10.2h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:68%"></span>6.8</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:67%"></span>6.7</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:84%"></span>8.4</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:78%"></span>7.8</span></td>
+            <td class="mono">6 dias</td>
+            <td><span class="badge badge--low">Baixo</span></td>
+          </tr>
+
+          <tr>
+            <td class="mono muted">FUNC-0002</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">IC</span>
+                Isabelly Câmara
+              </div>
+            </td>
+            <td>Comercial</td>
+            <td>Gerente</td>
+            <td>Tarde</td>
+            <td class="mono">6.2h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:58%"></span>5.8</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:77%"></span>7.7</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:25%"></span>2.5</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:39%"></span>3.9</span></td>
+            <td class="mono">7 dias</td>
+            <td><span class="badge badge--low">Baixo</span></td>
+          </tr>
+
+          <tr class="row--risk">
+            <td class="mono muted">FUNC-0003</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">CR</span>
+                Cauã Rocha
+              </div>
+            </td>
+            <td>Comercial</td>
+            <td>Técnico</td>
+            <td>Integral</td>
+            <td class="mono">4.0h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:61%"></span>6.1</span></td>
+            <td><span class="bar-cell"><span class="bar" style="--v:56%"></span>5.6</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:32%"></span>3.2</span></td>
+            <td><span class="bar-cell"><span class="bar" style="--v:62%"></span>6.2</span></td>
+            <td class="mono">6 dias</td>
+            <td><span class="badge badge--high">Alto</span></td>
+          </tr>
+
+          <tr class="row--risk">
+            <td class="mono muted">FUNC-0004</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">LP</span>
+                Lucas Pereira
+              </div>
+            </td>
+            <td>Operações</td>
+            <td>Assistente</td>
+            <td>Noturno</td>
+            <td class="mono">14.7h</td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:82%"></span>8.2</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:31%"></span>3.1</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:28%"></span>2.8</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:29%"></span>2.9</span></td>
+            <td class="mono">14 dias</td>
+            <td><span class="badge badge--high">Alto</span></td>
+          </tr>
+
+          <tr class="row--risk">
+            <td class="mono muted">FUNC-0005</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">MF</span>
+                Marina Ferreira
+              </div>
+            </td>
+            <td>TI</td>
+            <td>Analista</td>
+            <td>Integral</td>
+            <td class="mono">11.3h</td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:79%"></span>7.9</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:38%"></span>3.8</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:35%"></span>3.5</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:41%"></span>4.1</span></td>
+            <td class="mono">11 dias</td>
+            <td><span class="badge badge--high">Alto</span></td>
+          </tr>
+
+          <tr>
+            <td class="mono muted">FUNC-0006</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">RS</span>
+                Rafael Santos
+              </div>
+            </td>
+            <td>RH</td>
+            <td>Coordenador</td>
+            <td>Manhã</td>
+            <td class="mono">3.1h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:52%"></span>5.2</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:71%"></span>7.1</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:76%"></span>7.6</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:74%"></span>7.4</span></td>
+            <td class="mono">3 dias</td>
+            <td><span class="badge badge--low">Baixo</span></td>
+          </tr>
+
+          <tr class="row--risk">
+            <td class="mono muted">FUNC-0007</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">JO</span>
+                Juliana Oliveira
+              </div>
+            </td>
+            <td>Financeiro</td>
+            <td>Analista</td>
+            <td>Tarde</td>
+            <td class="mono">9.8h</td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:76%"></span>7.6</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:42%"></span>4.2</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:33%"></span>3.3</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:38%"></span>3.8</span></td>
+            <td class="mono">10 dias</td>
+            <td><span class="badge badge--high">Alto</span></td>
+          </tr>
+
+          <tr>
+            <td class="mono muted">FUNC-0008</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">TM</span>
+                Thiago Martins
+              </div>
+            </td>
+            <td>TI</td>
+            <td>Estagiário</td>
+            <td>Manhã</td>
+            <td class="mono">2.4h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:54%"></span>5.4</span></td>
+            <td><span class="bar-cell"><span class="bar" style="--v:45%"></span>4.5</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:68%"></span>6.8</span></td>
+            <td><span class="bar-cell"><span class="bar" style="--v:61%"></span>6.1</span></td>
+            <td class="mono">4 dias</td>
+            <td><span class="badge badge--low">Baixo</span></td>
+          </tr>
+
+          <tr class="row--risk">
+            <td class="mono muted">FUNC-0009</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">AC</span>
+                Amanda Costa
+              </div>
+            </td>
+            <td>Operações</td>
+            <td>Técnico</td>
+            <td>Noturno</td>
+            <td class="mono">16.1h</td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:91%"></span>9.1</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:28%"></span>2.8</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:22%"></span>2.2</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:24%"></span>2.4</span></td>
+            <td class="mono">18 dias</td>
+            <td><span class="badge badge--high">Alto</span></td>
+          </tr>
+
+          <tr>
+            <td class="mono muted">FUNC-0010</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">PL</span>
+                Pedro Lima
+              </div>
+            </td>
+            <td>Jurídico</td>
+            <td>Analista</td>
+            <td>Manhã</td>
+            <td class="mono">4.5h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:57%"></span>5.7</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:65%"></span>6.5</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:72%"></span>7.2</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:69%"></span>6.9</span></td>
+            <td class="mono">5 dias</td>
+            <td><span class="badge badge--low">Baixo</span></td>
+          </tr>
+
+          <tr class="row--risk">
+            <td class="mono muted">FUNC-0011</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">CN</span>
+                Carla Nascimento
+              </div>
+            </td>
+            <td>Financeiro</td>
+            <td>Assistente</td>
+            <td>Tarde</td>
+            <td class="mono">8.9h</td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:74%"></span>7.4</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:36%"></span>3.6</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:41%"></span>4.1</span></td>
+            <td><span class="bar-cell"><span class="bar bar--warn" style="--v:43%"></span>4.3</span></td>
+            <td class="mono">9 dias</td>
+            <td><span class="badge badge--high">Alto</span></td>
+          </tr>
+
+          <tr>
+            <td class="mono muted">FUNC-0012</td>
+            <td>
+              <div class="employee-cell">
+                <span class="avatar">FR</span>
+                Felipe Ramos
+              </div>
+            </td>
+            <td>RH</td>
+            <td>Coordenador</td>
+            <td>Manhã</td>
+            <td class="mono">2.8h</td>
+            <td><span class="bar-cell"><span class="bar" style="--v:48%"></span>4.8</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:73%"></span>7.3</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:81%"></span>8.1</span></td>
+            <td><span class="bar-cell"><span class="bar bar--good" style="--v:77%"></span>7.7</span></td>
+            <td class="mono">2 dias</td>
+            <td><span class="badge badge--low">Baixo</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      <span>Detecção de Risco Psicossocial (NR-01)</span>
+      <span class="footer-build">Painel do Gestor</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>

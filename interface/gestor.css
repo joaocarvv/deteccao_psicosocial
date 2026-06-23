@@ -1,0 +1,272 @@
+/* ============================================================
+   GESTOR.CSS — estilos exclusivos do painel do gestor
+   Importa os tokens do style.css (--bg, --accent, etc.)
+   ============================================================ */
+
+/* Nav no topbar */
+.topbar-nav {
+  display: flex;
+  gap: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.nav-link {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link--active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ============================================================
+   CARDS DE RESUMO
+   ============================================================ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-card--danger {
+  border-color: rgba(224, 100, 88, 0.4);
+  background: rgba(224, 100, 88, 0.07);
+}
+
+.stat-card--ok {
+  border-color: rgba(90, 209, 168, 0.3);
+  background: var(--accent-soft);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+.stat-card--danger .stat-value { color: #e06458; }
+.stat-card--ok    .stat-value { color: var(--accent); }
+
+/* ============================================================
+   BARRA DE FILTROS
+   ============================================================ */
+.filters-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.filter-select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
+}
+
+.filter-results {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  align-self: flex-end;
+  padding-bottom: 9px;
+}
+
+/* ============================================================
+   TABELA
+   ============================================================ */
+.table-wrapper {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.data-table thead tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background: var(--panel-soft);
+}
+
+/* Linha de alto risco com borda lateral discreta */
+.row--risk td:first-child {
+  border-left: 3px solid #e06458;
+}
+
+/* Célula de funcionário com avatar */
+.employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Classes utilitárias */
+.mono  { font-family: var(--font-mono); }
+.muted { color: var(--text-muted); }
+
+/* Mini barra de progresso inline */
+.bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.bar {
+  display: inline-block;
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--v, 50%);
+  border-radius: 999px;
+  background: var(--text-muted);
+}
+
+.bar--good::after { background: var(--accent); }
+.bar--warn::after { background: #e06458; }
+
+/* Badges de risco */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge--high {
+  background: rgba(224, 100, 88, 0.15);
+  color: #e06458;
+  border: 1px solid rgba(224, 100, 88, 0.35);
+}
+
+.badge--low {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(90, 209, 168, 0.3);
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 900px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+}
